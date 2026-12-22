@@ -1,0 +1,1136 @@
+/* ==========================================================================
+   Maison Aura — Renklere Göre Mevsimsel Kombin Önerileri
+   Feminen, sıcak, zarif moda dergisi / lookbook estetiği
+   ========================================================================== */
+
+:root {
+  /* Arka Planlar */
+  --bg-cream: #fdf8f5;
+  --bg-blush: #f8ece8;
+  --bg-sand: #f3e7dc;
+  --bg-card: #ffffff;
+
+  /* Vurgu Tonları */
+  --accent-rose: #d995a0;
+  --accent-rose-soft: #f5dce1;
+  --accent-champagne: #c49a6c;
+  --accent-champagne-light: #e7d1b6;
+  --accent-gold-glow: rgba(196, 154, 108, 0.16);
+
+  /* Metin Tonları */
+  --text-primary: #2e221f;
+  --text-secondary: #63514b;
+  --text-muted: #8c7870;
+
+  /* Çizgiler & Gölgeler */
+  --border-soft: rgba(164, 131, 114, 0.2);
+  --border-strong: rgba(196, 154, 108, 0.45);
+  --shadow-soft: 0 10px 30px rgba(74, 48, 39, 0.06);
+  --shadow-hover: 0 20px 44px rgba(74, 48, 39, 0.12);
+  --shadow-modal: 0 28px 70px rgba(34, 21, 17, 0.28);
+
+  /* Yuvarlatma & Geçişler */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Tipografi */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: linear-gradient(180deg, var(--bg-cream) 0%, #fcf4ef 55%, var(--bg-cream) 100%);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1220px, 92%);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Üst Navigasyon (Header)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(253, 248, 245, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-rose-soft), var(--accent-champagne-light));
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  box-shadow: inset 0 0 0 1px rgba(196, 154, 108, 0.35);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--accent-rose-soft);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Hero Alanı
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding: 4.5rem 0 3.2rem;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-glow-left {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -110px;
+  background: radial-gradient(circle, rgba(234, 184, 192, 0.42) 0%, rgba(234, 184, 192, 0) 70%);
+}
+
+.hero-glow-right {
+  width: 460px;
+  height: 460px;
+  top: -80px;
+  right: -130px;
+  background: radial-gradient(circle, rgba(212, 175, 122, 0.32) 0%, rgba(212, 175, 122, 0) 70%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 4px 16px rgba(74, 48, 39, 0.04);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+  margin-bottom: 1.4rem;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-rose);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 600;
+  color: #b86f7c;
+}
+
+.hero-subtitle {
+  max-width: 610px;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem 1.6rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.88rem 1.85rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #3a2a26 0%, #573e37 100%);
+  color: #fdf8f5;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 26px rgba(58, 42, 38, 0.22);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(58, 42, 38, 0.28);
+  background: linear-gradient(135deg, #4b3530 0%, #6c4c43 100%);
+}
+
+.hero-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.hero-stats strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.stat-divider {
+  color: var(--accent-champagne);
+}
+
+/* ==========================================================================
+   Bölüm Başlıkları & Mevsim Seçimi
+   ========================================================================== */
+.season-section {
+  padding: 1.5rem 0 2.5rem;
+  scroll-margin-top: 84px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+  margin-bottom: 0.35rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.season-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.season-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  background: #ffffff;
+}
+
+.season-card.active {
+  background: linear-gradient(135deg, #fff9f7 0%, #f9e8e9 100%);
+  border-color: var(--accent-champagne);
+  box-shadow: 0 14px 34px rgba(196, 154, 108, 0.22);
+  transform: translateY(-3px);
+}
+
+.season-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bg-blush);
+  color: #a66973;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.season-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.season-card.active .season-icon {
+  background: linear-gradient(135deg, var(--accent-rose), var(--accent-champagne));
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.season-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.season-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.season-tagline {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.season-count {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.season-card.active .season-count {
+  background: #ffffff;
+  border-color: rgba(196, 154, 108, 0.45);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Dinamik Renk Filtresi Paneli
+   ========================================================================== */
+.gallery-section {
+  padding: 0.5rem 0 5rem;
+}
+
+.filter-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 2.25rem;
+}
+
+.filter-panel-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.active-season-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.active-season-note {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin-top: 0.25rem;
+}
+
+.result-badge {
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-blush);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.result-badge span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.color-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem 0.5rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--border-soft);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  box-shadow: 0 3px 10px rgba(74, 48, 39, 0.04);
+  transition: transform var(--transition), border-color var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.color-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: 0 8px 18px rgba(74, 48, 39, 0.08);
+}
+
+.color-chip.active {
+  background: #352723;
+  border-color: #352723;
+  color: #fdf8f5;
+  box-shadow: 0 10px 22px rgba(53, 39, 35, 0.22);
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(46, 34, 31, 0.16);
+}
+
+.color-swatch-all {
+  background: conic-gradient(
+    #e6a8b8,
+    #f4dc91,
+    #95c299,
+    #8fb8df,
+    #c5a8d9,
+    #df7d61,
+    #e6a8b8
+  );
+}
+
+.color-chip-count {
+  font-size: 0.72rem;
+  opacity: 0.72;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Kombin Galerisi (3:4 Dikey Kartlar)
+   ========================================================================== */
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.outfit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.outfit-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-strong);
+}
+
+.outfit-card:focus-visible {
+  outline: 2px solid var(--accent-champagne);
+  outline-offset: 3px;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.outfit-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--bg-sand);
+}
+
+.outfit-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.outfit-card:hover .outfit-media img {
+  transform: scale(1.05);
+}
+
+.outfit-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(35, 22, 18, 0.42) 0%,
+    rgba(35, 22, 18, 0.06) 35%,
+    rgba(35, 22, 18, 0) 65%
+  );
+  opacity: 0.7;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.outfit-card:hover .outfit-media-overlay {
+  opacity: 1;
+}
+
+/* Kart Üstü Renk Etiketi */
+.card-color-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem 0.36rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: rgba(253, 248, 245, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 6px 16px rgba(34, 21, 17, 0.14);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.duo-dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.duo-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(46, 34, 31, 0.15);
+}
+
+.duo-dot + .duo-dot {
+  margin-left: -4px;
+}
+
+.card-hover-cta {
+  position: absolute;
+  bottom: 0.95rem;
+  right: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.88rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(34, 21, 17, 0.18);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.outfit-card:hover .card-hover-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kart İçeriği */
+.outfit-info {
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.outfit-duo-label {
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-champagne);
+}
+
+.outfit-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+.outfit-desc {
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.58;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Boş Durum */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Detay Penceresi (Modal)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(34, 22, 18, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+}
+
+.modal-dialog {
+  position: relative;
+  width: min(1040px, 100%);
+  max-height: min(90vh, 840px);
+  background: var(--bg-cream);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(253, 248, 245, 0.92);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(34, 21, 17, 0.14);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+  background: #ffffff;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.modal-media {
+  background: #efe5dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.modal-media img {
+  max-height: calc(min(90vh, 840px) - 2.5rem);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 34px rgba(46, 34, 31, 0.16);
+}
+
+.modal-content {
+  padding: 2.2rem 2.2rem 1.8rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-champagne-light) transparent;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--accent-champagne-light);
+  border-radius: 999px;
+}
+
+.modal-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.modal-season-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-rose-soft);
+  color: #8f4d59;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.modal-index-badge {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.modal-short-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.modal-box-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent-champagne);
+  margin-bottom: 0.55rem;
+}
+
+.modal-palette-box,
+.modal-advice-box {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--border-soft);
+}
+
+.modal-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.modal-swatch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.modal-swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(46, 34, 31, 0.18);
+}
+
+.modal-advice {
+  font-size: 0.89rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.modal-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.piece-tag {
+  padding: 0.36rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sand);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.modal-nav {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.modal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.modal-nav-btn:hover {
+  background: var(--accent-rose-soft);
+  border-color: var(--accent-rose);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: rgba(248, 236, 232, 0.55);
+  padding: 2.2rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footer-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.footer-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   Mobil & Tablet Uyumluluk (Responsive)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .season-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .outfit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .modal-media {
+    max-height: 46vh;
+    padding: 1rem;
+  }
+
+  .modal-media img {
+    max-height: calc(46vh - 2rem);
+  }
+
+  .modal-content {
+    overflow-y: visible;
+    padding: 1.5rem 1.4rem 1.6rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 3rem 0 2.2rem;
+  }
+
+  .season-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .season-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    gap: 0.65rem;
+  }
+
+  .season-count {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+  }
+
+  .season-tagline {
+    white-space: normal;
+  }
+
+  .filter-panel {
+    padding: 1.25rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .outfit-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .card-hover-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .modal-backdrop {
+    padding: 0.65rem;
+  }
+
+  .modal-dialog {
+    max-height: 94vh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-nav-btn span {
+    font-size: 0.76rem;
+  }
+}
